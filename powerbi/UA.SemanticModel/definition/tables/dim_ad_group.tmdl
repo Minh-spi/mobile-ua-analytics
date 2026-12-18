@@ -1,0 +1,32 @@
+table dim_ad_group
+	lineageTag: d56ef3c1-3e59-47ed-aa77-bda8c5027e23
+
+	column ad_group_id
+		dataType: string
+		lineageTag: 0cc34fc4-e2d7-4602-86fb-f6f5c7e088f1
+		summarizeBy: none
+		sourceColumn: ad_group_id
+
+	column campaign_id
+		dataType: string
+		lineageTag: 58461270-640a-4028-b30d-c5e1425ba74a
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	column campaign_name
+		dataType: string
+		lineageTag: e6b033f0-4b09-400a-a674-43d0b28f5ba8
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+	partition dim_ad_group = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("D:\ĐẠI HỌC\THỰC TẬP TỐT NGHIỆP\CV\Project\mobile-ua-analytics\gold\data\dimensions\dim_ad_group.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"ad_group_id", type text}, {"campaign_id", type text}, {"campaign_name", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

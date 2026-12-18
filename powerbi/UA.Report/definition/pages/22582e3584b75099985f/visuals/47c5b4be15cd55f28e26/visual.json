@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "47c5b4be15cd55f28e26",
   "position": {
     "x": 948,
     "y": 288,
     "z": 12000,
-    "width": 468,
     "height": 232,
+    "width": 468,
     "tabOrder": 12000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_date.week_start",
-              "nativeQueryRef": "week_start"
+              "nativeQueryRef": "week_start",
+              "active": true
             }
           ]
         },

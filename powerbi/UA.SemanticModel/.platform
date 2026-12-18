@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ua_analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "abf9146b-f3b3-458c-866d-9374c0b3de30"
+  }
+}

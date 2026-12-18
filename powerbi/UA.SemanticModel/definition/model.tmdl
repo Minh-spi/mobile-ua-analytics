@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_install_source", "dim_ad_group", "dim_date", "fact_install_source_daily", "fact_ua_daily"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_install_source
+ref table dim_ad_group
+ref table dim_date
+ref table fact_install_source_daily
+ref table fact_ua_daily
+

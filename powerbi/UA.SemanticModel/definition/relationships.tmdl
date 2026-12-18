@@ -1,0 +1,16 @@
+relationship 449cd25f-a2df-43ad-94c9-8a71a810e441
+	fromColumn: fact_ua_daily.date_key
+	toColumn: dim_date.date_key
+
+relationship d6144933-204e-432c-a4ab-81cac73348df
+	fromColumn: fact_ua_daily.ad_group_id
+	toColumn: dim_ad_group.ad_group_id
+
+relationship ff93911a-8270-4832-9e11-4007c6680bc9
+	fromColumn: fact_install_source_daily.date_key
+	toColumn: dim_date.date_key
+
+relationship 22f5afc2-d34f-488a-b576-d63997ed1dfe
+	fromColumn: fact_install_source_daily.source_key
+	toColumn: dim_install_source.source_key
+

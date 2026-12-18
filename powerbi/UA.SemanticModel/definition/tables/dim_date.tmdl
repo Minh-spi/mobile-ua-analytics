@@ -1,0 +1,93 @@
+table dim_date
+	lineageTag: d0c02e08-03bb-4b1f-9209-6f101accda6e
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 8cfc4d23-fea5-4364-a250-25bc3ad09b3f
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 299ccdf8-ec73-41f9-94ee-4561fa6948e6
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year
+		dataType: int64
+		lineageTag: ae1d43e5-f2f8-4ebc-9252-bb7c048729df
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		lineageTag: 587eb1e2-c09c-41cb-b105-c98cce5b5021
+		summarizeBy: none
+		sourceColumn: month
+
+	column year_month
+		dataType: string
+		lineageTag: c6d3423e-d854-405a-a2be-accd99d182cd
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5f743edc-d2a3-4640-aa49-43f1d9e64519
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_week
+		dataType: string
+		lineageTag: 3fde9d9f-6dba-4417-a6a6-7f31d6a81475
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column observed_days
+		dataType: int64
+		lineageTag: e751bfc0-7cfa-4b2b-b1ef-74b183280a1f
+		summarizeBy: none
+		sourceColumn: observed_days
+
+	column mature_d0
+		dataType: boolean
+		lineageTag: 4195788e-29b7-45fb-ae0a-139c558820bf
+		summarizeBy: none
+		sourceColumn: mature_d0
+
+	column mature_d7
+		dataType: boolean
+		lineageTag: 3bfb11be-18a7-4c76-bd1a-b6147898af6e
+		summarizeBy: none
+		sourceColumn: mature_d7
+
+	column mature_d14
+		dataType: boolean
+		lineageTag: f411c2ef-279c-4f8c-8d77-cf5c4238b4a8
+		summarizeBy: none
+		sourceColumn: mature_d14
+
+	column mature_d30
+		dataType: boolean
+		lineageTag: 8efc54a1-ad22-42d8-919d-918beb56c953
+		summarizeBy: none
+		sourceColumn: mature_d30
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("D:\ĐẠI HỌC\THỰC TẬP TỐT NGHIỆP\CV\Project\mobile-ua-analytics\powerbi\_local\dim_date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"date_key", Int64.Type}, {"year", Int64.Type}, {"month", Int64.Type}, {"year_month", type text}, {"week_start", type date}, {"day_of_week", type text}, {"observed_days", Int64.Type}, {"mature_d0", type logical}, {"mature_d7", type logical}, {"mature_d14", type logical}, {"mature_d30", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

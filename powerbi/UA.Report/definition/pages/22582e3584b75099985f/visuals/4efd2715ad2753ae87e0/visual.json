@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "4efd2715ad2753ae87e0",
   "position": {
     "x": 1036,
     "y": 534,
     "z": 14000,
-    "width": 380,
     "height": 230,
+    "width": 380,
     "tabOrder": 14000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_install_source.media_source",
-              "nativeQueryRef": "media_source"
+              "nativeQueryRef": "media_source",
+              "active": true
             }
           ]
         },

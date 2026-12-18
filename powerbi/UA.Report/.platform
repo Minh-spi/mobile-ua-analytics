@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ua_analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5f473e29-f249-4a7a-b9cf-8e4baa65c359"
+  }
+}

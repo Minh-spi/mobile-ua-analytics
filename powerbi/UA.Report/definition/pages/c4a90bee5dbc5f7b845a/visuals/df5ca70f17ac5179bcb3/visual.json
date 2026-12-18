@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "df5ca70f17ac5179bcb3",
   "position": {
     "x": 1006,
     "y": 88,
     "z": 5000,
-    "width": 410,
     "height": 65,
+    "width": 410,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_ad_group.ad_group_id",
-              "nativeQueryRef": "ad_group_id"
+              "nativeQueryRef": "ad_group_id",
+              "active": true
             }
           ]
         }

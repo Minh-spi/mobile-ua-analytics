@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "bee4b799e15e50158277",
   "position": {
     "x": 380,
     "y": 88,
     "z": 4000,
-    "width": 610,
     "height": 65,
+    "width": 610,
     "tabOrder": 4000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_ad_group.campaign_name",
-              "nativeQueryRef": "campaign_name"
+              "nativeQueryRef": "campaign_name",
+              "active": true
             }
           ]
         }

@@ -1,0 +1,50 @@
+table fact_install_source_daily
+	lineageTag: 51d93684-f5e7-4d61-a35b-d4c190beac7d
+
+	measure 'All Recorded Installs' = SUM(fact_install_source_daily[installs])
+		formatString: #,0
+		displayFolder: Source coverage
+		lineageTag: b7c3329b-cfc4-40b8-9300-2dbd608a3c05
+
+	measure 'Source Tagged Installs' = CALCULATE([All Recorded Installs], KEEPFILTERS(dim_install_source[attribution_status] = "Campaign and ad group present"))
+		formatString: #,0
+		displayFolder: Source coverage
+		lineageTag: cbef6ff3-8979-4681-b9e9-ef91f4fb5e48
+
+	measure 'Source Attribution Coverage' = DIVIDE([Source Tagged Installs], [All Recorded Installs])
+		formatString: 0.00%
+		displayFolder: Source coverage
+		lineageTag: 28237f3e-e566-47e3-8159-8716d0aafcbb
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 9e11827d-0c22-4c90-9192-0026b8a678a5
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column source_key
+		dataType: string
+		isHidden
+		lineageTag: 11fdb91e-a4c3-48f8-a9d1-8f2667445254
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column installs
+		dataType: int64
+		isHidden
+		lineageTag: eaf9dc75-c29b-4456-8576-e43997e57728
+		summarizeBy: none
+		sourceColumn: installs
+
+	partition fact_install_source_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("D:\ĐẠI HỌC\THỰC TẬP TỐT NGHIỆP\CV\Project\mobile-ua-analytics\gold\data\facts\fact_install_source_daily.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", Int64.Type}, {"source_key", type text}, {"installs", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

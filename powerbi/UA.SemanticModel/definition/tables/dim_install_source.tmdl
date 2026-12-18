@@ -1,0 +1,33 @@
+table dim_install_source
+	lineageTag: 8fc771e7-74fd-4aca-8d95-c5f5d8e500ba
+
+	column source_key
+		dataType: string
+		isHidden
+		lineageTag: 692ce668-2d42-47a1-8509-2faee8e49bbb
+		summarizeBy: none
+		sourceColumn: source_key
+
+	column media_source
+		dataType: string
+		lineageTag: 41f610ca-64a8-43a4-ad60-97aada49962c
+		summarizeBy: none
+		sourceColumn: media_source
+
+	column attribution_status
+		dataType: string
+		lineageTag: a41c6268-ca6b-4a91-ac93-f026e25c4a21
+		summarizeBy: none
+		sourceColumn: attribution_status
+
+	partition dim_install_source = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("D:\ĐẠI HỌC\THỰC TẬP TỐT NGHIỆP\CV\Project\mobile-ua-analytics\gold\data\dimensions\dim_install_source.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"source_key", type text}, {"media_source", type text}, {"attribution_status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
