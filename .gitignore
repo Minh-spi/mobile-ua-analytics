@@ -1,0 +1,25 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Local data (publication rights not verified)
+upload/
+data/
+sharefile.py
+archive/
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+.codex/

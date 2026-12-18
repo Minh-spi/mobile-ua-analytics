@@ -1,0 +1,163 @@
+﻿table_name,ordinal_position,column_name,data_type,is_nullable,null_rows,null_pct,role,description
+cost,1,date,date32[day],True,0,0.0,candidate_key_component,Ngày báo cáo chi phí (UTC dùng khi đối chiếu cohort).
+cost,2,campaign,string,True,0,0.0,attribute,Tên chiến dịch trong báo cáo chi phí.
+cost,3,campaign_id,string,True,0,0.0,reporting_dimension_key,Mã chiến dịch thu hút người dùng.
+cost,4,adset,string,True,0,0.0,attribute,Tên nhóm quảng cáo trong báo cáo cost.
+cost,5,adset_id,string,True,0,0.0,candidate_key_component,Mã nhóm quảng cáo trong báo cáo cost; tương ứng ad_group_id.
+cost,6,media_source,string,True,0,0.0,attribute,"Nguồn attribution thu hút người dùng, không phải ad monetization network."
+cost,7,country_code,string,True,0,0.0,attribute,Mã quốc gia ghi nhận ở cost; O1 chưa xác định.
+cost,8,city,string,True,4063571,77.35,attribute,Thông tin thành phố ghi nhận.
+cost,9,cost,double,True,0,0.0,measure,Chi phí theo cost_currency.
+cost,10,cost_currency,string,True,0,0.0,attribute,Đơn vị tiền tệ của chi phí gốc.
+cost,11,cost_usd,double,True,0,0.0,measure,Chi phí quảng cáo quy đổi USD.
+cost,12,impressions,int64,True,0,0.0,measure,Số lượt hiển thị quảng cáo thu hút.
+cost,13,clicks,int64,True,0,0.0,measure,Số click quảng cáo thu hút.
+cost,14,campaign_ad_network_type,string,True,0,0.0,candidate_key_component,Mạng phân phối Google Ads trong báo cáo chi phí.
+cost,15,customer_id,string,True,0,0.0,attribute,Mã tài khoản quảng cáo.
+cost,16,most_specific_location,string,True,0,0.0,candidate_key_component,Mã vị trí chi tiết trong cost; không tự suy ra quốc gia.
+cost,17,budget,double,True,0,0.0,nonadditive_or_unverified_measure,"Ngân sách theo đơn vị gốc; chưa xác minh grain, không cộng qua dòng."
+cost,18,budget_usd,double,True,0,0.0,nonadditive_or_unverified_measure,Ngân sách quy đổi USD; chưa xác minh grain.
+cost,19,clicks_gt_impressions,bool,True,0,0.0,quality_flag,Cờ clicks > impressions tại grain cost.
+installs,1,firebase_analytic_app_id,string,True,0,0.0,candidate_key,Mã installation giả danh; không nhất thiết là một người dùng duy nhất.
+installs,2,media_source,string,True,0,0.0,attribute,"Nguồn attribution thu hút người dùng, không phải ad monetization network."
+installs,3,ad_event_id,string,True,448818,57.71,attribute,Mã event quảng cáo attribution; có NULL.
+installs,4,conversion_metric,string,True,448818,57.71,attribute,Loại conversion được ghi nhận.
+installs,5,timestamp,"timestamp[us, tz=UTC]",True,448740,57.7,time,Timestamp bổ sung từ nguồn; ý nghĩa cụ thể chưa xác minh.
+installs,6,campaign_type,string,True,448818,57.71,attribute,Loại chiến dịch attribution.
+installs,7,campaign_id,string,True,448708,57.7,reporting_dimension_key,Mã chiến dịch thu hút người dùng.
+installs,8,campaign_name,string,True,448708,57.7,attribute,Tên chiến dịch trong báo cáo attribution.
+installs,9,ad_type,string,True,448818,57.71,attribute,Loại quảng cáo attribution.
+installs,10,external_customer_id,string,True,448818,57.71,attribute,Mã tài khoản bên ngoài từ attribution; chưa xác minh quan hệ với customer_id.
+installs,11,location,string,True,448822,57.71,reporting_dimension_key,Mã vị trí trong installs; đối chiếu most_specific_location.
+installs,12,network_type,string,True,448740,57.7,attribute,Loại network ghi nhận trong attribution; không mặc định tương đương cost network.
+installs,13,network_subtype,string,True,569513,73.23,attribute,Phân loại network chi tiết từ tracking.
+installs,14,ad_group_id,string,True,448708,57.7,reporting_dimension_key,Mã nhóm quảng cáo trong báo cáo installs/events.
+installs,15,ad_group_name,string,True,448708,57.7,attribute,Tên nhóm quảng cáo trong báo cáo attribution.
+installs,16,creative_id,string,True,698881,89.86,attribute,"Mã creative ghi nhận; trong installs, mọi ID hiện có đều bằng ad_group_id."
+installs,17,interaction_type,string,True,448818,57.71,attribute,Loại tương tác quảng cáo attribution.
+installs,18,country,string,True,20,0.0,attribute,Mã quốc gia ghi nhận ở install hoặc event.
+installs,19,city,string,True,511854,65.81,attribute,Thông tin thành phố ghi nhận.
+installs,20,install_date,"timestamp[us, tz=UTC]",True,0,0.0,time,"Thời điểm cài đặt được ghi nhận, đã chuyển UTC."
+installs,21,app_version,string,True,0,0.0,attribute,Phiên bản ứng dụng.
+installs,22,locale,string,True,264359,33.99,attribute,Locale thiết bị/ứng dụng ghi nhận.
+installs,23,device_model,string,True,0,0.0,attribute,Model thiết bị ghi nhận.
+installs,24,device_code,string,True,264374,33.99,attribute,Mã thiết bị từ tracking; định nghĩa chi tiết chưa xác minh.
+installs,25,aoa_shown_before_paywall,int64,True,740200,95.18,attribute,Trường đếm AOA trước paywall; thuật ngữ AOA chưa xác minh.
+installs,26,time_to_paywall,int64,True,740188,95.17,attribute,Thời gian liên quan đến paywall; đơn vị và outlier chưa xác minh.
+installs,27,os_version,string,True,0,0.0,attribute,Phiên bản hệ điều hành.
+installs,28,connection_type,string,True,730691,93.95,attribute,Loại kết nối mạng ghi nhận.
+installs,29,brand,string,True,730691,93.95,attribute,Thương hiệu thiết bị.
+installs,30,click_to_pay_time,int64,True,777401,99.96,attribute,Thời gian click-to-pay; chưa xác minh đơn vị.
+installs,31,gdpr_consent_status,string,True,730691,93.95,attribute,Trạng thái consent được ghi nhận.
+installs,32,session_length_first,int64,True,731765,94.09,attribute,Độ dài first session được ghi nhận; chưa xác minh đơn vị.
+installs,33,storage_total,int64,True,730691,93.95,attribute,Dung lượng tổng ghi nhận; chưa xác minh đơn vị.
+installs,34,hamon_version,string,True,730691,93.95,attribute,Phiên bản thành phần tracking nội bộ; định nghĩa chưa xác minh.
+installs,35,inters_shown_before_paywall,int64,True,740205,95.18,attribute,Số inters trước paywall theo tên trường; định nghĩa chưa xác minh.
+installs,36,paywall_conversion_time,int64,True,748187,96.2,attribute,Thời gian conversion paywall; chưa xác minh đơn vị.
+installs,37,manufacturer,string,True,730691,93.95,attribute,Nhà sản xuất thiết bị.
+installs,38,storage_free,int64,True,730691,93.95,attribute,Dung lượng trống ghi nhận; chưa xác minh đơn vị.
+installs,39,screen_resolution,string,True,730691,93.95,attribute,Độ phân giải màn hình ghi nhận.
+installs,40,carrier,string,True,736426,94.69,attribute,Nhà mạng thiết bị ghi nhận.
+installs,41,ram_total_bytes,int64,True,730691,93.95,attribute,Tổng RAM được ghi nhận theo tên trường (bytes).
+installs,42,actions_before_paywall,int64,True,740189,95.17,attribute,Số action trước paywall.
+installs,43,taps_count_first_30s,int64,True,738057,94.9,attribute,Số tap trong 30 giây đầu theo tên trường.
+in_app_events,1,firebase_analytic_app_id,string,True,1020,4.09,optional_installation_link,Mã installation giả danh; không nhất thiết là một người dùng duy nhất.
+in_app_events,2,media_source,string,True,0,0.0,attribute,"Nguồn attribution thu hút người dùng, không phải ad monetization network."
+in_app_events,3,campaign_id,string,True,2713,10.87,reporting_dimension_key,Mã chiến dịch thu hút người dùng.
+in_app_events,4,campaign_name,string,True,2713,10.87,attribute,Tên chiến dịch trong báo cáo attribution.
+in_app_events,5,ad_group_id,string,True,2713,10.87,reporting_dimension_key,Mã nhóm quảng cáo trong báo cáo installs/events.
+in_app_events,6,ad_group_name,string,True,2713,10.87,attribute,Tên nhóm quảng cáo trong báo cáo attribution.
+in_app_events,7,creative_id,string,True,14221,56.97,attribute,"Mã creative ghi nhận; trong installs, mọi ID hiện có đều bằng ad_group_id."
+in_app_events,8,country,string,True,0,0.0,attribute,Mã quốc gia ghi nhận ở install hoặc event.
+in_app_events,9,install_date,"timestamp[us, tz=UTC]",True,1842,7.38,time,"Thời điểm cài đặt được ghi nhận, đã chuyển UTC."
+in_app_events,10,locale,string,True,2046,8.2,attribute,Locale thiết bị/ứng dụng ghi nhận.
+in_app_events,11,device_model,string,True,1846,7.39,attribute,Model thiết bị ghi nhận.
+in_app_events,12,city,string,True,5183,20.76,attribute,Thông tin thành phố ghi nhận.
+in_app_events,13,timestamp,"timestamp[us, tz=UTC]",True,2715,10.88,time,Timestamp bổ sung từ nguồn; ý nghĩa cụ thể chưa xác minh.
+in_app_events,14,event_revenue_usd,double,True,22060,88.37,measure,"Doanh thu ghi nhận theo event USD; NULL khác 0, âm có thể là refund."
+in_app_events,15,event_date,"timestamp[us, tz=UTC]",True,0,0.0,conditional_key_component,"Thời điểm sự kiện, đã chuyển UTC."
+in_app_events,16,event_name,string,True,0,0.0,conditional_key_component,Loại sự kiện.
+in_app_events,17,order_id,string,True,0,0.0,conditional_key_component,Mã đơn hàng giả danh; có thể xuất hiện ở nhiều event.
+in_app_events,18,product_id,string,True,0,0.0,attribute,Mã sản phẩm hoặc gói được ghi nhận.
+in_app_events,19,subscription_type,string,True,0,0.0,attribute,Chu kỳ đăng ký được ghi nhận (ví dụ 1M/1W).
+in_app_events,20,app_version,string,True,1846,7.39,attribute,Phiên bản ứng dụng.
+in_app_events,21,trial_duration,int64,True,0,0.0,attribute,Thời lượng trial từ tracking; chưa xác minh đơn vị.
+in_app_events,22,voided_source,string,True,24774,99.24,attribute,Nguồn hủy/hoàn giao dịch ghi nhận; định nghĩa chi tiết chưa xác minh.
+in_app_events,23,voided_reason,string,True,24774,99.24,attribute,Lý do hủy/hoàn giao dịch từ tracking.
+in_app_events,24,network_subtype,string,True,12700,50.88,attribute,Phân loại network chi tiết từ tracking.
+in_app_events,25,network_type,string,True,3068,12.29,attribute,Loại network ghi nhận trong attribution; không mặc định tương đương cost network.
+in_app_events,26,device_code,string,True,2326,9.32,attribute,Mã thiết bị từ tracking; định nghĩa chi tiết chưa xác minh.
+in_app_events,27,sub_price,double,True,0,0.0,nonadditive_or_unverified_measure,Giá gói subscription ghi nhận; đơn vị và quan hệ với revenue chưa xác minh.
+in_app_events,28,paywall_conversion_time,int64,True,23827,95.45,attribute,Thời gian conversion paywall; chưa xác minh đơn vị.
+in_app_events,29,aoa_shown_before_paywall,int64,True,23827,95.45,attribute,Trường đếm AOA trước paywall; thuật ngữ AOA chưa xác minh.
+in_app_events,30,time_to_paywall,int64,True,23826,95.45,attribute,Thời gian liên quan đến paywall; đơn vị và outlier chưa xác minh.
+in_app_events,31,hamon_version,string,True,23703,94.95,attribute,Phiên bản thành phần tracking nội bộ; định nghĩa chưa xác minh.
+in_app_events,32,connection_type,string,True,23703,94.95,attribute,Loại kết nối mạng ghi nhận.
+in_app_events,33,inters_shown_before_paywall,int64,True,23827,95.45,attribute,Số inters trước paywall theo tên trường; định nghĩa chưa xác minh.
+in_app_events,34,gdpr_consent_status,string,True,23703,94.95,attribute,Trạng thái consent được ghi nhận.
+in_app_events,35,os_version,string,True,1846,7.39,attribute,Phiên bản hệ điều hành.
+in_app_events,36,session_length_first,int64,True,23808,95.37,attribute,Độ dài first session được ghi nhận; chưa xác minh đơn vị.
+in_app_events,37,click_to_pay_time,int64,True,24100,96.54,attribute,Thời gian click-to-pay; chưa xác minh đơn vị.
+in_app_events,38,brand,string,True,23703,94.95,attribute,Thương hiệu thiết bị.
+in_app_events,39,storage_free,int64,True,23703,94.95,attribute,Dung lượng trống ghi nhận; chưa xác minh đơn vị.
+in_app_events,40,storage_total,int64,True,23703,94.95,attribute,Dung lượng tổng ghi nhận; chưa xác minh đơn vị.
+in_app_events,41,manufacturer,string,True,23703,94.95,attribute,Nhà sản xuất thiết bị.
+in_app_events,42,screen_resolution,string,True,23703,94.95,attribute,Độ phân giải màn hình ghi nhận.
+in_app_events,43,carrier,string,True,23891,95.71,attribute,Nhà mạng thiết bị ghi nhận.
+in_app_events,44,ram_total_bytes,int64,True,23703,94.95,attribute,Tổng RAM được ghi nhận theo tên trường (bytes).
+in_app_events,45,actions_before_paywall,int64,True,23826,95.45,attribute,Số action trước paywall.
+in_app_events,46,taps_count_first_30s,int64,True,23913,95.79,attribute,Số tap trong 30 giây đầu theo tên trường.
+in_app_events,47,duplicate_excess_candidate,bool,True,0,0.0,quality_flag,"Cờ bản ghi dư thừa có fingerprint trùng, tạo ở Silver."
+in_app_events,48,event_before_install,bool,True,1842,7.38,quality_flag,Cờ event_date < install_date; NULL nếu thiếu ngày.
+in_app_events,49,install_match_status,string,True,0,0.0,quality_flag,Trạng thái matched / missing_id / not_in_install_report.
+ad_revenue,1,firebase_analytic_app_id,string,True,0,0.0,optional_installation_link,Mã installation giả danh; không nhất thiết là một người dùng duy nhất.
+ad_revenue,2,media_source,string,True,0,0.0,attribute,"Nguồn attribution thu hút người dùng, không phải ad monetization network."
+ad_revenue,3,campaign_id,string,True,351694,5.91,reporting_dimension_key,Mã chiến dịch thu hút người dùng.
+ad_revenue,4,campaign_name,string,True,351694,5.91,attribute,Tên chiến dịch trong báo cáo attribution.
+ad_revenue,5,ad_group_id,string,True,351694,5.91,reporting_dimension_key,Mã nhóm quảng cáo trong báo cáo installs/events.
+ad_revenue,6,ad_group_name,string,True,352225,5.91,attribute,Tên nhóm quảng cáo trong báo cáo attribution.
+ad_revenue,7,creative_id,string,True,3807600,63.94,attribute,"Mã creative ghi nhận; trong installs, mọi ID hiện có đều bằng ad_group_id."
+ad_revenue,8,country,string,True,5646,0.09,attribute,Mã quốc gia ghi nhận ở install hoặc event.
+ad_revenue,9,install_date,"timestamp[us, tz=UTC]",True,5560,0.09,time,"Thời điểm cài đặt được ghi nhận, đã chuyển UTC."
+ad_revenue,10,locale,string,True,12967,0.22,attribute,Locale thiết bị/ứng dụng ghi nhận.
+ad_revenue,11,device_model,string,True,5563,0.09,attribute,Model thiết bị ghi nhận.
+ad_revenue,12,city,string,True,1472434,24.73,attribute,Thông tin thành phố ghi nhận.
+ad_revenue,13,timestamp,"timestamp[us, tz=UTC]",True,352200,5.91,time,Timestamp bổ sung từ nguồn; ý nghĩa cụ thể chưa xác minh.
+ad_revenue,14,event_revenue_usd,double,True,2379315,39.95,measure,"Doanh thu ghi nhận theo event USD; NULL khác 0, âm có thể là refund."
+ad_revenue,15,event_date,"timestamp[us, tz=UTC]",True,0,0.0,time,"Thời điểm sự kiện, đã chuyển UTC."
+ad_revenue,16,event_name,string,True,0,0.0,attribute,Loại sự kiện.
+ad_revenue,17,ad_format,string,True,0,0.0,attribute,Định dạng quảng cáo kiếm tiền trong ứng dụng.
+ad_revenue,18,app_version,string,True,5563,0.09,attribute,Phiên bản ứng dụng.
+ad_revenue,19,network_subtype,string,True,2716677,45.62,attribute,Phân loại network chi tiết từ tracking.
+ad_revenue,20,network_type,string,True,389862,6.55,attribute,Loại network ghi nhận trong attribution; không mặc định tương đương cost network.
+ad_revenue,21,device_code,string,True,16429,0.28,attribute,Mã thiết bị từ tracking; định nghĩa chi tiết chưa xác minh.
+ad_revenue,22,ad_unit_test_name,string,True,0,0.0,attribute,Tên thử nghiệm ad unit từ tracking.
+ad_revenue,23,ad_unit_name,string,True,0,0.0,attribute,Tên ad unit trong ứng dụng.
+ad_revenue,24,placement,string,True,0,0.0,attribute,Vị trí hiển thị quảng cáo trong ứng dụng.
+ad_revenue,25,network,string,True,0,0.0,attribute,Mạng quảng cáo kiếm tiền trong ứng dụng.
+ad_revenue,26,waterfall_name,string,True,0,0.0,attribute,Tên cấu hình waterfall ghi nhận.
+ad_revenue,27,platform,string,True,0,0.0,attribute,Nền tảng ứng dụng.
+ad_revenue,28,network_placement,string,True,0,0.0,attribute,Vị trí từ monetization network ghi nhận.
+ad_revenue,29,ad_unit_id,string,True,0,0.0,attribute,Mã ad unit trong ứng dụng.
+ad_revenue,30,aoa_shown_before_paywall,int64,True,5228901,87.8,attribute,Trường đếm AOA trước paywall; thuật ngữ AOA chưa xác minh.
+ad_revenue,31,time_to_paywall,int64,True,5228779,87.8,attribute,Thời gian liên quan đến paywall; đơn vị và outlier chưa xác minh.
+ad_revenue,32,os_version,string,True,5563,0.09,attribute,Phiên bản hệ điều hành.
+ad_revenue,33,connection_type,string,True,5217175,87.61,attribute,Loại kết nối mạng ghi nhận.
+ad_revenue,34,brand,string,True,5217175,87.61,attribute,Thương hiệu thiết bị.
+ad_revenue,35,click_to_pay_time,int64,True,5942603,99.79,attribute,Thời gian click-to-pay; chưa xác minh đơn vị.
+ad_revenue,36,gdpr_consent_status,string,True,5217175,87.61,attribute,Trạng thái consent được ghi nhận.
+ad_revenue,37,session_length_first,int64,True,5217942,87.62,attribute,Độ dài first session được ghi nhận; chưa xác minh đơn vị.
+ad_revenue,38,storage_total,int64,True,5217175,87.61,attribute,Dung lượng tổng ghi nhận; chưa xác minh đơn vị.
+ad_revenue,39,hamon_version,string,True,5217175,87.61,attribute,Phiên bản thành phần tracking nội bộ; định nghĩa chưa xác minh.
+ad_revenue,40,inters_shown_before_paywall,int64,True,5229101,87.81,attribute,Số inters trước paywall theo tên trường; định nghĩa chưa xác minh.
+ad_revenue,41,paywall_conversion_time,int64,True,5384762,90.42,attribute,Thời gian conversion paywall; chưa xác minh đơn vị.
+ad_revenue,42,manufacturer,string,True,5217175,87.61,attribute,Nhà sản xuất thiết bị.
+ad_revenue,43,storage_free,int64,True,5217175,87.61,attribute,Dung lượng trống ghi nhận; chưa xác minh đơn vị.
+ad_revenue,44,screen_resolution,string,True,5217175,87.61,attribute,Độ phân giải màn hình ghi nhận.
+ad_revenue,45,carrier,string,True,5323188,89.39,attribute,Nhà mạng thiết bị ghi nhận.
+ad_revenue,46,ram_total_bytes,int64,True,5217175,87.61,attribute,Tổng RAM được ghi nhận theo tên trường (bytes).
+ad_revenue,47,actions_before_paywall,int64,True,5228990,87.81,attribute,Số action trước paywall.
+ad_revenue,48,taps_count_first_30s,int64,True,5308949,89.15,attribute,Số tap trong 30 giây đầu theo tên trường.
+ad_revenue,49,duplicate_excess_candidate,bool,True,0,0.0,quality_flag,"Cờ bản ghi dư thừa có fingerprint trùng, tạo ở Silver."
+ad_revenue,50,event_before_install,bool,True,5560,0.09,quality_flag,Cờ event_date < install_date; NULL nếu thiếu ngày.
+ad_revenue,51,install_match_status,string,True,0,0.0,quality_flag,Trạng thái matched / missing_id / not_in_install_report.
