@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "bc2eb1451ee45612a3cb",
+  "position": {
+    "x": 1006,
+    "y": 88,
+    "z": 5000,
+    "width": 410,
+    "height": 65,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_ad_group"
+                    }
+                  },
+                  "Property": "ad_group_id"
+                }
+              },
+              "queryRef": "dim_ad_group.ad_group_id",
+              "nativeQueryRef": "ad_group_id"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

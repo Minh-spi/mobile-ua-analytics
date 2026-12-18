@@ -1,0 +1,77 @@
+﻿table,column,dtype,role,null_rows,description
+fact_ua_daily,date_key,int32,key,0,Khóa ngày YYYYMMDD UTC
+fact_ua_daily,ad_group_id,string[pyarrow],key,0,"ID ad group, duy nhất trong dim_ad_group"
+fact_ua_daily,match_status,object,attribute,0,Matched / Cost only / Install only theo grain ngày × campaign × ad group
+fact_ua_daily,spend_usd,double[pyarrow],measure,0,"Chi phí Google Ads quan sát, USD"
+fact_ua_daily,impressions,int64,measure,0,Impressions quảng cáo acquisition
+fact_ua_daily,clicks,int64,measure,0,Clicks quảng cáo acquisition
+fact_ua_daily,installs,int64,measure,0,"Số installation; fact UA chỉ có đủ campaign/ad group, fact source bao gồm tất cả"
+fact_ua_daily,eligible_spend_d0,double[pyarrow],measure,0,"Chi phí của cohort đủ tuổi (USD), giữ cost-only D0; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,eligible_installs_d0,Int64,measure,0,Số installation có đủ thời gian quan sát D0; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_event_users_d0,Int64,measure,0,Installation có ad revenue event (không phải retention) D0; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_positive_users_d0,Int64,measure,0,Installation có ad revenue event dương D0; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,trial_users_d0,Int64,measure,0,Installation có trial_started D0; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_trial_users_d0,Int64,measure,0,Installation có trial_converted D0; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,paid_subscription_users_d0,Int64,measure,0,Installation có event subscription thanh toán dương D0; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_after_trial_users_d0,Int64,measure,0,Installation có conversion tại/sau trial đầu quan sát D0; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_revenue_usd_d0,float64,measure,0,"Tổng doanh thu quảng cáo ghi nhận, USD D0; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,subscription_revenue_usd_d0,float64,measure,0,"Tổng in-app event revenue ròng refund, USD D0; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,refund_usd_d0,float64,measure,0,"Refund âm, nằm trong subscription revenue; không cộng thêm D0; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,duplicate_candidate_revenue_usd_d0,float64,measure,0,"Doanh thu có cờ ứng viên trùng, nằm trong doanh thu gốc; dùng kiểm độ nhạy D0; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,eligible_spend_d7,double[pyarrow],measure,792,"Chi phí của cohort đủ tuổi (USD), giữ cost-only D7; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,eligible_installs_d7,Int64,measure,792,Số installation có đủ thời gian quan sát D7; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_event_users_d7,Int64,measure,792,Installation có ad revenue event (không phải retention) D7; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_positive_users_d7,Int64,measure,792,Installation có ad revenue event dương D7; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,trial_users_d7,Int64,measure,792,Installation có trial_started D7; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_trial_users_d7,Int64,measure,792,Installation có trial_converted D7; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,paid_subscription_users_d7,Int64,measure,792,Installation có event subscription thanh toán dương D7; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_after_trial_users_d7,Int64,measure,792,Installation có conversion tại/sau trial đầu quan sát D7; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_revenue_usd_d7,float64,measure,792,"Tổng doanh thu quảng cáo ghi nhận, USD D7; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,subscription_revenue_usd_d7,float64,measure,792,"Tổng in-app event revenue ròng refund, USD D7; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,refund_usd_d7,float64,measure,792,"Refund âm, nằm trong subscription revenue; không cộng thêm D7; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,duplicate_candidate_revenue_usd_d7,float64,measure,792,"Doanh thu có cờ ứng viên trùng, nằm trong doanh thu gốc; dùng kiểm độ nhạy D7; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,eligible_spend_d14,double[pyarrow],measure,1673,"Chi phí của cohort đủ tuổi (USD), giữ cost-only D14; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,eligible_installs_d14,Int64,measure,1673,Số installation có đủ thời gian quan sát D14; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_event_users_d14,Int64,measure,1673,Installation có ad revenue event (không phải retention) D14; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_positive_users_d14,Int64,measure,1673,Installation có ad revenue event dương D14; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,trial_users_d14,Int64,measure,1673,Installation có trial_started D14; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_trial_users_d14,Int64,measure,1673,Installation có trial_converted D14; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,paid_subscription_users_d14,Int64,measure,1673,Installation có event subscription thanh toán dương D14; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_after_trial_users_d14,Int64,measure,1673,Installation có conversion tại/sau trial đầu quan sát D14; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_revenue_usd_d14,float64,measure,1673,"Tổng doanh thu quảng cáo ghi nhận, USD D14; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,subscription_revenue_usd_d14,float64,measure,1673,"Tổng in-app event revenue ròng refund, USD D14; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,refund_usd_d14,float64,measure,1673,"Refund âm, nằm trong subscription revenue; không cộng thêm D14; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,duplicate_candidate_revenue_usd_d14,float64,measure,1673,"Doanh thu có cờ ứng viên trùng, nằm trong doanh thu gốc; dùng kiểm độ nhạy D14; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,eligible_spend_d30,double[pyarrow],measure,3745,"Chi phí của cohort đủ tuổi (USD), giữ cost-only D30; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,eligible_installs_d30,Int64,measure,3745,Số installation có đủ thời gian quan sát D30; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_event_users_d30,Int64,measure,3745,Installation có ad revenue event (không phải retention) D30; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_positive_users_d30,Int64,measure,3745,Installation có ad revenue event dương D30; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,trial_users_d30,Int64,measure,3745,Installation có trial_started D30; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_trial_users_d30,Int64,measure,3745,Installation có trial_converted D30; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,paid_subscription_users_d30,Int64,measure,3745,Installation có event subscription thanh toán dương D30; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,converted_after_trial_users_d30,Int64,measure,3745,Installation có conversion tại/sau trial đầu quan sát D30; chưa đủ tuổi NULL đối với fact.
+fact_ua_daily,ad_revenue_usd_d30,float64,measure,3745,"Tổng doanh thu quảng cáo ghi nhận, USD D30; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,subscription_revenue_usd_d30,float64,measure,3745,"Tổng in-app event revenue ròng refund, USD D30; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,refund_usd_d30,float64,measure,3745,"Refund âm, nằm trong subscription revenue; không cộng thêm D30; chưa đủ tuổi NULL đối với fact."
+fact_ua_daily,duplicate_candidate_revenue_usd_d30,float64,measure,3745,"Doanh thu có cờ ứng viên trùng, nằm trong doanh thu gốc; dùng kiểm độ nhạy D30; chưa đủ tuổi NULL đối với fact."
+fact_install_source_daily,date_key,int32,key,0,Khóa ngày YYYYMMDD UTC
+fact_install_source_daily,source_key,object,key,0,Khóa nguồn và trạng thái attribution
+fact_install_source_daily,installs,int64,measure,0,"Số installation; fact UA chỉ có đủ campaign/ad group, fact source bao gồm tất cả"
+dim_date,date,datetime64[ns],attribute,0,Ngày UTC
+dim_date,date_key,int32,key,0,Khóa ngày YYYYMMDD UTC
+dim_date,year,int32,attribute,0,Năm
+dim_date,month,int32,attribute,0,Tháng
+dim_date,year_month,object,attribute,0,Năm-tháng
+dim_date,week_start,datetime64[ns],attribute,0,Thứ hai đầu tuần
+dim_date,day_of_week,object,attribute,0,Tên thứ trong tuần
+dim_date,observed_days,int64,attribute,0,Ngày lịch quan sát từ ngày cohort đến cuối kỳ chung
+dim_date,mature_d0,bool,attribute,0,Đủ tuổi cohort D0; chưa đủ tuổi NULL đối với fact.
+dim_date,mature_d7,bool,attribute,0,Đủ tuổi cohort D7; chưa đủ tuổi NULL đối với fact.
+dim_date,mature_d14,bool,attribute,0,Đủ tuổi cohort D14; chưa đủ tuổi NULL đối với fact.
+dim_date,mature_d30,bool,attribute,0,Đủ tuổi cohort D30; chưa đủ tuổi NULL đối với fact.
+dim_ad_group,ad_group_id,string[pyarrow],key,0,"ID ad group, duy nhất trong dim_ad_group"
+dim_ad_group,campaign_id,string[pyarrow],attribute,0,ID campaign
+dim_ad_group,campaign_name,string[pyarrow],attribute,0,"Tên campaign, dùng ID nếu thiếu tên"
+dim_install_source,source_key,object,key,0,Khóa nguồn và trạng thái attribution
+dim_install_source,media_source,string[pyarrow],attribute,0,Nguồn acquisition ghi nhận; không suy diễn unknown là organic
+dim_install_source,attribution_status,object,attribute,0,Có đủ campaign và ad group hay không

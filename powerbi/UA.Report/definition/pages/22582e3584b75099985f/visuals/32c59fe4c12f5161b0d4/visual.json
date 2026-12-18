@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "32c59fe4c12f5161b0d4",
+  "position": {
+    "x": 728,
+    "y": 166,
+    "z": 8000,
+    "width": 336,
+    "height": 108,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Observed CPI"
+                }
+              },
+              "queryRef": "fact_ua_daily.Observed CPI",
+              "nativeQueryRef": "Observed CPI"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

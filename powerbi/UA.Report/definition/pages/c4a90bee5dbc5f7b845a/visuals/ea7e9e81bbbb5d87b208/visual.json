@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "ea7e9e81bbbb5d87b208",
+  "position": {
+    "x": 24,
+    "y": 550,
+    "z": 12000,
+    "width": 1392,
+    "height": 88,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ROAS D0 same D30 cohort"
+                }
+              },
+              "queryRef": "fact_ua_daily.ROAS D0 same D30 cohort",
+              "nativeQueryRef": "ROAS D0 same D30 cohort"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ROAS D7 same D30 cohort"
+                }
+              },
+              "queryRef": "fact_ua_daily.ROAS D7 same D30 cohort",
+              "nativeQueryRef": "ROAS D7 same D30 cohort"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ROAS D14 same D30 cohort"
+                }
+              },
+              "queryRef": "fact_ua_daily.ROAS D14 same D30 cohort",
+              "nativeQueryRef": "ROAS D14 same D30 cohort"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ROAS D30 same D30 cohort"
+                }
+              },
+              "queryRef": "fact_ua_daily.ROAS D30 same D30 cohort",
+              "nativeQueryRef": "ROAS D30 same D30 cohort"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cumulative ROAS on the same D30-mature cohort'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

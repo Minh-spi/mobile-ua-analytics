@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "c7cf8322986e51509814",
+  "position": {
+    "x": 24,
+    "y": 576,
+    "z": 12000,
+    "width": 1392,
+    "height": 294,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_ad_group"
+                    }
+                  },
+                  "Property": "campaign_name"
+                }
+              },
+              "queryRef": "dim_ad_group.campaign_name",
+              "nativeQueryRef": "campaign_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Eligible Installs D7"
+                }
+              },
+              "queryRef": "fact_ua_daily.Eligible Installs D7",
+              "nativeQueryRef": "Eligible Installs D7"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Ad Positive Rate D7"
+                }
+              },
+              "queryRef": "fact_ua_daily.Ad Positive Rate D7",
+              "nativeQueryRef": "Ad Positive Rate D7"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Trial Starts D7"
+                }
+              },
+              "queryRef": "fact_ua_daily.Trial Starts D7",
+              "nativeQueryRef": "Trial Starts D7"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Observed Trial Conversion D7"
+                }
+              },
+              "queryRef": "fact_ua_daily.Observed Trial Conversion D7",
+              "nativeQueryRef": "Observed Trial Conversion D7"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Paid Subscription Rate D7"
+                }
+              },
+              "queryRef": "fact_ua_daily.Paid Subscription Rate D7",
+              "nativeQueryRef": "Paid Subscription Rate D7"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_ua_daily"
+                  }
+                },
+                "Property": "Eligible Installs D7"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Campaign quality — matched cohort age'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

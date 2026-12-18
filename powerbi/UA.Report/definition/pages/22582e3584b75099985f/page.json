@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "22582e3584b75099985f",
+  "displayName": "01 Acquisition",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1440
+}

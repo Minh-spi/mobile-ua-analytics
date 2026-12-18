@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "3a04bfd3efb9544f9274",
+  "position": {
+    "x": 376,
+    "y": 166,
+    "z": 7000,
+    "width": 336,
+    "height": 108,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Ad Positive Rate D7"
+                }
+              },
+              "queryRef": "fact_ua_daily.Ad Positive Rate D7",
+              "nativeQueryRef": "Ad Positive Rate D7"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

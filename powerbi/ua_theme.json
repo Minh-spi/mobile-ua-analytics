@@ -1,0 +1,7 @@
+{
+  "name": "UA Analytics",
+  "dataColors": ["#246DCE", "#0F9B8E", "#D98B25", "#6C70AC", "#B74F6E", "#6B8199", "#3D9EB9", "#D0B048"],
+  "background": "#FFFFFF",
+  "foreground": "#172B4D",
+  "tableAccent": "#246DCE"
+}

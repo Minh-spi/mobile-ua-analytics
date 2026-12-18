@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "1716d071cf8b52168254",
+  "position": {
+    "x": 1080,
+    "y": 166,
+    "z": 9000,
+    "width": 336,
+    "height": 108,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ARPI D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.ARPI D30",
+              "nativeQueryRef": "ARPI D30"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

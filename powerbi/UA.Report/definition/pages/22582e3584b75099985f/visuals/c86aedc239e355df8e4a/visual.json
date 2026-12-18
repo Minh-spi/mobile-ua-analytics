@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "c86aedc239e355df8e4a",
+  "position": {
+    "x": 1036,
+    "y": 773,
+    "z": 15000,
+    "width": 380,
+    "height": 97,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_install_source_daily"
+                    }
+                  },
+                  "Property": "Source Attribution Coverage"
+                }
+              },
+              "queryRef": "fact_install_source_daily.Source Attribution Coverage",
+              "nativeQueryRef": "Source Attribution Coverage"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "8a5b6b521c9c5d4ba68d",
+  "position": {
+    "x": 24,
+    "y": 649,
+    "z": 13000,
+    "width": 1392,
+    "height": 221,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_ad_group"
+                    }
+                  },
+                  "Property": "campaign_name"
+                }
+              },
+              "queryRef": "dim_ad_group.campaign_name",
+              "nativeQueryRef": "campaign_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Eligible Spend D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.Eligible Spend D30",
+              "nativeQueryRef": "Eligible Spend D30"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Eligible Installs D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.Eligible Installs D30",
+              "nativeQueryRef": "Eligible Installs D30"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "CPI D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.CPI D30",
+              "nativeQueryRef": "CPI D30"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ARPI D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.ARPI D30",
+              "nativeQueryRef": "ARPI D30"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ROAS D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.ROAS D30",
+              "nativeQueryRef": "ROAS D30"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Ad Spend Gap D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.Ad Spend Gap D30",
+              "nativeQueryRef": "Ad Spend Gap D30"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_ua_daily"
+                  }
+                },
+                "Property": "Ad Spend Gap D30"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Campaign D30 economics — review largest spend gaps first'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

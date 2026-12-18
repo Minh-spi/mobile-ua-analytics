@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "85795c56e1a154b09a86",
+  "position": {
+    "x": 24,
+    "y": 166,
+    "z": 6000,
+    "width": 336,
+    "height": 108,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "ROAS D7"
+                }
+              },
+              "queryRef": "fact_ua_daily.ROAS D7",
+              "nativeQueryRef": "ROAS D7"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

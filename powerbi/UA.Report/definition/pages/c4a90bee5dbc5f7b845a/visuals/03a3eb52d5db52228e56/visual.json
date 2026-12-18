@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "03a3eb52d5db52228e56",
+  "position": {
+    "x": 728,
+    "y": 166,
+    "z": 8000,
+    "width": 336,
+    "height": 108,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ua_daily"
+                    }
+                  },
+                  "Property": "Revenue D30"
+                }
+              },
+              "queryRef": "fact_ua_daily.Revenue D30",
+              "nativeQueryRef": "Revenue D30"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
